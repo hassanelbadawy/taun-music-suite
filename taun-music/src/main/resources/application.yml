@@ -1,0 +1,31 @@
+# TAUNMusic configuration.
+
+server:
+  port: 8080
+
+spring:
+  application:
+    name: taun-music
+  datasource:
+    url: jdbc:h2:file:./data/music-db;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+
+taun:
+  storage:
+    dir: ./data/music-files
+  # Same key TAUNCreator has. Music presents it when it fetches a file.
+  shared-key: taun-demo-key-change-me
+
+logging:
+  level:
+    root: INFO

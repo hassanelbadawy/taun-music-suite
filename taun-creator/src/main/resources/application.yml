@@ -1,0 +1,47 @@
+# TAUNCreator configuration.
+# Everything here is deliberately plain: one H2 file, one folder for the audio files.
+
+server:
+  port: 8081
+
+spring:
+  application:
+    name: taun-creator
+  datasource:
+    # A file-based H2 database, so your drafts survive a restart.
+    # The file ends up in ./data/creator-db.mv.db next to where you run the app.
+    url: jdbc:h2:file:./data/creator-db;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      # schema.sql owns the schema. Hibernate only maps to it, it does not create tables.
+      ddl-auto: none
+    open-in-view: false
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+  servlet:
+    multipart:
+      # The hard limit at the servlet level. UploadService also checks the size itself
+      # so it can give a friendly message instead of a container error page.
+      max-file-size: 20MB
+      max-request-size: 21MB
+
+taun:
+  storage:
+    dir: ./data/creator-files
+  music:
+    base-url: http://localhost:8080
+  creator:
+    # Where TAUNMusic is told to fetch the file from. Must be reachable from the Music app.
+    public-base-url: http://localhost:8081
+  # The two apps share this key so Music can prove it is allowed to pull a file.
+  # In a real deployment this would be a signed, short-lived URL instead.
+  shared-key: taun-demo-key-change-me
+
+logging:
+  level:
+    root: INFO

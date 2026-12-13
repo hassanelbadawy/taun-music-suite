@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TAUNCreator</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <span class="brand-name">TAUN</span><span class="brand-part">Creator</span>
+    </div>
+    <div class="topbar-right">
+        <span class="hint">Upload a song, say what it is, decide whether it goes out.</span>
+        <!-- TAUNMusic runs on port 8080. Change this link if you change its port. -->
+        <a class="btn ghost" href="http://localhost:8080/" target="_blank" rel="noopener">Open TAUNMusic</a>
+    </div>
+</header>
+
+<main class="layout">
+
+    <section class="card upload-card">
+        <h2>New track</h2>
+        <p class="muted">MP3, WAV, OGG, FLAC or M4A. Up to 20 MB. The file's own bytes are checked, not its name.</p>
+
+        <form id="upload-form">
+            <label>Title
+                <input name="title" required maxlength="200" placeholder="Maadi El Nas">
+            </label>
+            <label>Artist
+                <input name="artist" required maxlength="200" placeholder="Wegz">
+            </label>
+            <div class="row">
+                <label>Album
+                    <input name="album" maxlength="200" placeholder="El Ragol El Awel">
+                </label>
+                <label>Year
+                    <input name="releaseYear" type="number" min="1900" max="2100" placeholder="2022">
+                </label>
+            </div>
+            <label>Genre
+                <input name="genre" maxlength="80" placeholder="Rap">
+            </label>
+            <label class="file-label">Audio file
+                <input name="file" id="file" type="file" accept="audio/*,.mp3,.wav,.ogg,.flac,.m4a" required>
+            </label>
+            <p class="file-note" id="file-note">No file chosen.</p>
+
+            <div class="actions">
+                <button type="submit" name="publish" value="false" class="btn ghost" id="save-draft">Save as draft</button>
+                <button type="submit" name="publish" value="true" class="btn primary" id="save-publish">Save and publish</button>
+            </div>
+        </form>
+
+        <p class="message" id="message" hidden></p>
+    </section>
+
+    <section class="card list-card">
+        <div class="list-head">
+            <h2>Your tracks</h2>
+            <span class="counts" id="counts"></span>
+        </div>
+        <div id="track-list" class="track-list"></div>
+    </section>
+
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>

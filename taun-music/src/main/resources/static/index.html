@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TAUNMusic</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-name">TAUN</span><span class="brand-part">Music</span>
+        </div>
+
+        <nav class="nav">
+            <button class="nav-item active" id="nav-all">
+                <img src="/icons/song.png" alt="">
+                <span>All songs</span>
+            </button>
+        </nav>
+
+        <h3 class="side-title">Playlists</h3>
+        <div id="playlist-list" class="playlist-list"></div>
+
+        <form id="playlist-form" class="playlist-form">
+            <input id="playlist-name" maxlength="120" placeholder="New playlist" aria-label="New playlist name">
+            <button type="submit" title="Create playlist">+</button>
+        </form>
+
+        <p class="side-foot">Published tracks only.<br>Drafts stay in TAUNCreator.</p>
+    </aside>
+
+    <header class="topbar">
+        <h1 id="view-title">All songs</h1>
+        <div class="search">
+            <input id="search" type="search" placeholder="Search title, artist or album" autocomplete="off">
+            <span id="count" class="count"></span>
+        </div>
+    </header>
+
+    <main class="main">
+        <div id="track-list" class="track-list"></div>
+
+        <section class="range-panel">
+            <div class="range-head">
+                <h2>Range requests (live)</h2>
+                <span class="muted">What the browser asked for, and what this app answered.</span>
+            </div>
+            <table class="range-table">
+                <thead>
+                <tr><th>Time</th><th>Track</th><th>Range header</th><th>Answer</th><th>Bytes</th></tr>
+                </thead>
+                <tbody id="range-body">
+                <tr><td colspan="5" class="empty">Nothing yet. Press play, then drag the seek bar.</td></tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer class="player">
+        <div class="now-playing">
+            <div class="np-cover" id="np-cover"></div>
+            <div>
+                <div class="np-title" id="np-title">Nothing playing</div>
+                <div class="np-artist" id="np-artist">Pick a track</div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="icon-btn" id="btn-prev" title="Previous"><img src="/icons/back.png" alt=""></button>
+            <button class="icon-btn play" id="btn-play" title="Play"><span class="glyph"></span></button>
+            <button class="icon-btn" id="btn-next" title="Next"><img src="/icons/next.png" alt=""></button>
+            <button class="icon-btn" id="btn-repeat" title="Repeat all"><img src="/icons/repeat.png" alt=""></button>
+        </div>
+
+        <div class="seek">
+            <span id="time-current">0:00</span>
+            <input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek">
+            <span id="time-total">0:00</span>
+        </div>
+    </footer>
+
+</div>
+
+<audio id="audio" preload="metadata"></audio>
+<script src="/app.js"></script>
+</body>
+</html>
